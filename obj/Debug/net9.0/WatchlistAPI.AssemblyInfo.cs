@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WatchlistAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8ffbf76ad9d8fc0e0ac9425aa29c13ec872181c6")]
 [assembly: System.Reflection.AssemblyProductAttribute("WatchlistAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WatchlistAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
