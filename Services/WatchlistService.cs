@@ -4,22 +4,52 @@ namespace WatchlistAPI.Services
 {
     public class WatchlistService
     {
-        private readonly List<WatchlistItem> _items = new();
+        private readonly List<WatchlistItem> _watchlist = new();
 
-        public List<WatchlistItem> GetAll() => _items;
-
-        public void Add(WatchlistItem item)
+        public IEnumerable<WatchlistItem> GetUserWatchlist(int userId)
         {
-            item.Id = _items.Count > 0 ? _items.Max(i => i.Id) + 1 : 1;
-            _items.Add(item);
+            return _watchlist.Where(x => x.UserId == userId);
         }
 
-        public bool Remove(int id)
+        public void AddToWatchlist(int userId, int assetUploadId)
         {
-            var item = _items.FirstOrDefault(i => i.Id == id);
-            if (item == null) return false;
-            _items.Remove(item);
-            return true;
+            var item = new WatchlistItem
+            {
+                Id = _watchlist.Count + 1,
+                UserId = userId,
+                AssetUploadId = assetUploadId,
+                AddedAt = DateTime.UtcNow,
+                AssetUpload = new AssetUpload
+                {
+                    Id = assetUploadId,
+                    Name = $"Asset {assetUploadId}",
+                    Url = $"https://example.com/assets/{assetUploadId}"
+                },
+                User = new User
+                {
+                    Id = userId,
+                    Username = $"User{userId}"
+                }
+            };
+
+            _watchlist.Add(item);
         }
+
+        public void RemoveFromWatchlist(int userId, int assetUploadId)
+        {
+            var item = _watchlist.FirstOrDefault(x =>
+                x.UserId == userId && x.AssetUploadId == assetUploadId);
+            if (item != null)
+                _watchlist.Remove(item);
+        }
+
+        public IEnumerable<AssetUpload> GetAllWatchlistAssets()
+        {
+            return _watchlist
+                .Select(x => x.AssetUpload)
+                .DistinctBy(a => a.Id)
+                .ToList();
+        }
+
     }
 }

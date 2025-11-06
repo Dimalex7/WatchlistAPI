@@ -8,33 +8,40 @@ namespace WatchlistAPI.Controllers
     [Route("api/[controller]")]
     public class WatchlistController : ControllerBase
     {
-        private readonly WatchlistService _service;
+        private readonly WatchlistService _watchlistService;
 
-        public WatchlistController(WatchlistService service)
+        public WatchlistController(WatchlistService watchlistService)
         {
-            _service = service;
+            _watchlistService = watchlistService;
         }
 
-        [HttpGet]
-        public IActionResult GetAll()
+        [HttpGet("get_watchlist_asset_by_userID")]
+        public IActionResult GetWatchlist(int userId)
         {
-            return Ok(_service.GetAll());
+            var items = _watchlistService.GetUserWatchlist(userId);
+            return Ok(items);
         }
 
         [HttpPost("add")]
-        public IActionResult Add([FromBody] WatchlistItem item)
+        public IActionResult AddToWatchlist([FromQuery] int userId, [FromQuery] int assetUploadId)
         {
-            _service.Add(item);
-            return Ok(item);
+            _watchlistService.AddToWatchlist(userId, assetUploadId);
+            return Ok(new { message = "Asset added to watchlist" });
         }
 
-        [HttpDelete("remove/{id}")]
-        public IActionResult Remove(int id)
+        [HttpDelete("remove")]
+        public IActionResult RemoveFromWatchlist([FromQuery] int userId, [FromQuery] int assetUploadId)
         {
-            var success = _service.Remove(id);
-            if (!success)
-                return NotFound(new { message = "Item not found" });
-            return Ok(new { message = "Removed successfully" });
+            _watchlistService.RemoveFromWatchlist(userId, assetUploadId);
+            return Ok(new { message = "Asset removed from watchlist" });
         }
+
+        [HttpGet("get_watchlist_assets")]
+        public IActionResult GetAllAssetsInWatchlists()
+        {
+            var assets = _watchlistService.GetAllWatchlistAssets();
+            return Ok(assets);
+        }
+
     }
 }
